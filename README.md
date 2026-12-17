@@ -1,4 +1,8 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cookiora
+
+The website for Cookiora, a pink bow-themed café in Mount Lavinia. Built with [Next.js](https://nextjs.org), Tailwind CSS and shadcn/ui.
+
+It is a frontend only: there is no database or API, the cart lives in memory, and the checkout is a demo that takes no payment and sends nothing.
 
 ## Getting Started
 
@@ -16,9 +20,9 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The home page is `src/app/(site)/page.tsx`. Menu items and prices are in `src/lib/menu.ts`, and the address, hours and links are in `src/lib/site.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to self-host Lilita One, Nunito Sans and Caveat.
 
 ## Learn More
 
