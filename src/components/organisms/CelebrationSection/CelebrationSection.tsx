@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { PartyPopper } from "lucide-react";
-import { Eyebrow } from "@/components/atoms";
+import { Eyebrow, SnowyText } from "@/components/atoms";
 import { CelebrationForm } from "../CelebrationForm";
 
 export function CelebrationSection() {
@@ -27,7 +27,7 @@ export function CelebrationSection() {
         <div className="min-w-0">
           <Eyebrow>Big days taste better</Eyebrow>
           <h2 className="mt-2 font-display text-6xl leading-[0.95] sm:text-7xl">
-            We’ll bring the treats.
+            <SnowyText>We’ll bring the treats.</SnowyText>
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
             Weddings, engagements, birthdays, office treats and everything in between. Plan your

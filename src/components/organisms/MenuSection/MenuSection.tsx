@@ -1,4 +1,4 @@
-import { Eyebrow } from "@/components/atoms";
+import { Eyebrow, SnowyText } from "@/components/atoms";
 import { MenuBrowser } from "../MenuBrowser";
 
 export function MenuSection() {
@@ -8,7 +8,9 @@ export function MenuSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <Eyebrow>Pick your pleasure</Eyebrow>
-            <h2 className="mt-2 font-display text-6xl leading-none sm:text-7xl">The good stuff.</h2>
+            <h2 className="mt-2 font-display text-6xl leading-none sm:text-7xl">
+              <SnowyText>The good stuff.</SnowyText>
+            </h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-muted-foreground">
             Every craving gets its own moment. Add your favourites now; pickup and delivery choices

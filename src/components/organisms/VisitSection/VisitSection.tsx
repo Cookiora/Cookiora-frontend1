@@ -1,5 +1,5 @@
 import { MapPin } from "lucide-react";
-import { Eyebrow, PillButton } from "@/components/atoms";
+import { Eyebrow, PillButton, SnowyText } from "@/components/atoms";
 import { OPENING_HOURS, SITE } from "@/lib/site";
 
 export function VisitSection() {
@@ -9,7 +9,7 @@ export function VisitSection() {
         <div>
           <Eyebrow>Your next little detour</Eyebrow>
           <h2 className="mt-3 max-w-4xl font-display text-6xl leading-[0.9] sm:text-8xl">
-            Meet you at the pink café.
+            <SnowyText>Meet you at the pink café.</SnowyText>
           </h2>
         </div>
         <div className="rounded-[2rem] border-2 border-foreground bg-card p-7 sticker-shadow">

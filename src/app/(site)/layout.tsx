@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { SiteFooter, SiteHeader, WhatsAppButton } from "@/components";
+import { SiteFooter, SiteHeader, SnowLayer, SnowToggle, WhatsAppButton } from "@/components";
+import { CHRISTMAS_ENABLED } from "@/lib/seasonal";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -8,6 +9,12 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       {children}
       <SiteFooter />
       <WhatsAppButton />
+      {CHRISTMAS_ENABLED ? (
+        <>
+          <SnowLayer />
+          <SnowToggle />
+        </>
+      ) : null}
     </div>
   );
 }

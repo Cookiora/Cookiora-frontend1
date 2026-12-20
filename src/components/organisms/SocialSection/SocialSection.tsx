@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { Eyebrow, InstagramIcon, PillButton } from "@/components/atoms";
+import { Eyebrow, InstagramIcon, PillButton, SnowyText } from "@/components/atoms";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +53,7 @@ export function SocialSection() {
           <div>
             <Eyebrow className="text-secondary">Fresh from the grid</Eyebrow>
             <h2 className="mt-2 font-display text-6xl leading-none sm:text-7xl">
-              Worth a double tap.
+              <SnowyText>Worth a double tap.</SnowyText>
             </h2>
           </div>
           <PillButton asChild className="w-fit text-base">

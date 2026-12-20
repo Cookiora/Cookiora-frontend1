@@ -3,6 +3,7 @@ import { CartDrawer } from "@/components";
 import { Toaster } from "@/components/ui/sonner";
 import { CartProvider } from "@/context/cart-context";
 import { fontVariables } from "@/lib/fonts";
+import { CHRISTMAS_ENABLED, FESTIVE_BOOT_SCRIPT } from "@/lib/seasonal";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +21,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${fontVariables} antialiased`}>
+    // suppressHydrationWarning: the festive boot script may set data-festive on <html> before React hydrates.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${fontVariables} antialiased`}
+      suppressHydrationWarning
+    >
+      {CHRISTMAS_ENABLED ? (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: FESTIVE_BOOT_SCRIPT }} />
+        </head>
+      ) : null}
       <body>
         <CartProvider>
           {children}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Bow, Eyebrow, PillButton } from "@/components/atoms";
+import { Bow, Eyebrow, PillButton, SnowyText } from "@/components/atoms";
 import { cn } from "@/lib/utils";
 
 const SLIDES = [
@@ -39,7 +39,7 @@ export function StorySection() {
           <div>
             <Eyebrow>Our tiny love story</Eyebrow>
             <h2 className="mt-2 font-display text-5xl leading-none sm:text-6xl">
-              Two chapters. Plenty of crumbs.
+              <SnowyText>Two chapters. Plenty of crumbs.</SnowyText>
             </h2>
           </div>
           <div className="hidden gap-3 sm:flex">

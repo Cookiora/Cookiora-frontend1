@@ -1,8 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Clock, MapPin } from "lucide-react";
-import { Bow, PillButton } from "@/components/atoms";
+import { Bow, ChristmasTree, PillButton, SnowyText } from "@/components/atoms";
+import { ChristmasCountdown } from "@/components/molecules";
+import { CHRISTMAS_ENABLED } from "@/lib/seasonal";
 import { OPENING_HOURS } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+const stickerPosition = "absolute top-8 -left-4 rotate-[-8deg] sm:-left-10";
 
 export function HeroSection() {
   return (
@@ -17,9 +22,9 @@ export function HeroSection() {
             <span className="size-2 rounded-full bg-primary" /> Mount Lavinia’s pinkest little café
           </div>
           <h1 className="mt-7 max-w-3xl font-display text-[clamp(4.2rem,8vw,7.8rem)] leading-[0.84] tracking-[-0.035em] text-foreground">
-            Good things come in{" "}
+            <SnowyText>Good things come in</SnowyText>{" "}
             <span className="relative inline-block text-primary">
-              pink boxes.
+              <SnowyText>pink boxes.</SnowyText>
               <Bow className="absolute -top-10 -right-12 h-12 w-16 rotate-12 text-accent sm:-right-16 sm:h-16 sm:w-20" />
             </span>
           </h1>
@@ -51,6 +56,9 @@ export function HeroSection() {
 
         <div className="relative mx-auto w-full max-w-xl pb-10 lg:pb-0">
           <div className="dot-grid absolute -top-10 -right-8 size-48 rounded-full" />
+          {CHRISTMAS_ENABLED ? (
+            <ChristmasTree className="absolute -top-28 -right-4 w-36 everyday:hidden sm:-right-10 sm:w-48" />
+          ) : null}
           <div className="relative rotate-3 overflow-hidden rounded-[2rem] border-2 border-foreground bg-card p-3 sticker-shadow motion-safe:animate-hero">
             <Image
               src="/images/pink-gift-boxes.jpg"
@@ -74,7 +82,17 @@ export function HeroSection() {
               className="aspect-square w-full rounded-xl object-cover"
             />
           </div>
-          <div className="absolute top-8 -left-4 rotate-[-8deg] rounded-xl border-2 border-foreground bg-butter px-4 py-3 font-hand text-2xl font-bold text-cocoa sticker-shadow sm:-left-10">
+          {CHRISTMAS_ENABLED ? (
+            <ChristmasCountdown className={`${stickerPosition} everyday:hidden`} />
+          ) : null}
+          {/* The everyday sticker comes back when a visitor switches the festive theme off. */}
+          <div
+            className={cn(
+              stickerPosition,
+              "rounded-xl border-2 border-foreground bg-butter px-4 py-3 font-hand text-2xl font-bold text-cocoa sticker-shadow",
+              CHRISTMAS_ENABLED && "hidden everyday:block",
+            )}
+          >
             Bows &gt; boring
           </div>
           <div className="absolute right-0 -bottom-5 rotate-3 rounded-full border-2 border-foreground bg-secondary px-5 py-3 text-xs font-black tracking-wide text-secondary-foreground uppercase sm:right-6">

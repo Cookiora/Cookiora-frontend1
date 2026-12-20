@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NAV_ITEMS } from "@/lib/site";
 
-export function MobileNav() {
+type MobileNavProps = {
+  /** Extra controls shown under the links (e.g. the Christmas theme switch). */
+  children?: ReactNode;
+};
+
+export function MobileNav({ children }: MobileNavProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -41,6 +46,9 @@ export function MobileNav() {
                 {item.label}
               </Link>
             ))}
+            {children ? (
+              <div className="mt-2 border-t border-border px-4 pt-4">{children}</div>
+            ) : null}
           </div>
         </nav>
       )}

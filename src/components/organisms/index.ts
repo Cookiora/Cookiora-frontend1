@@ -7,6 +7,7 @@ export * from "./MenuBrowser";
 export * from "./MenuSection";
 export * from "./SiteFooter";
 export * from "./SiteHeader";
+export * from "./SnowLayer";
 export * from "./SocialSection";
 export * from "./StorySection";
 export * from "./TickerSection";
