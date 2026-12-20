@@ -4,6 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 /* Applies when a visitor switches the Christmas theme off (<html data-festive="off">). */
 @custom-variant everyday (:root[data-festive="off"] &);
+/* Applies while the desktop piling-snow canvas draws its own drifts (static caps step aside). */
+@custom-variant snow-live (:root[data-snow-live] &);
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -234,33 +236,6 @@
   }
 }
 
-/*
- * Static snow drift on top of a word. Shown wherever the live piling-snow canvas
- * is not running (mobile, reduced motion, snow paused) — the canvas sets
- * html[data-snow-live] while it draws its own drifts.
- */
-@utility snow-cap {
-  position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    top: -0.07em;
-    left: -0.02em;
-    right: -0.02em;
-    height: 0.2em;
-    background: var(--snow);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 14C4 6 10 4 16 7C22 2 32 2 38 6C46 1 56 2 62 6C70 2 80 3 86 7C92 4 98 7 100 12L100 15C96 16 92 15 90 16C89 19.5 86 19.5 85 16C70 16 60 17 52 16C51 20 47 20 46 16C34 16 24 17 18 16C17 18.5 14 18.5 13 16C8 16 3 17 0 15Z'/%3E%3C/svg%3E")
-      center / 100% 100% no-repeat;
-    filter: drop-shadow(0 1px 0 var(--snow-shadow));
-    pointer-events: none;
-  }
-  :root[data-snow-live] &::before {
-    content: none;
-  }
-  :root[data-festive="off"] &::before {
-    content: none;
-  }
-}
 
 /* Snow scallops hanging along the top edge of a festive band. */
 @utility snow-scallop {

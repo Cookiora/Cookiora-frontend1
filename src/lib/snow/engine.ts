@@ -73,8 +73,18 @@ function peak(heights: Float32Array) {
   return max;
 }
 
+/** Deepest snow a text target can hold, from its line-box height. */
+export const textMaxHeight = (height: number) => clamp(height * 0.11, 3, 13);
+
+let sharedProbe: CanvasRenderingContext2D | null = null;
+/** One offscreen canvas reused for every text measurement. */
+export function getProbe() {
+  sharedProbe ??= document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  return sharedProbe;
+}
+
 /** Renders the element's text offscreen and returns the glyph top per column. */
-function textSurface(
+export function textSurface(
   element: HTMLElement,
   width: number,
   height: number,
@@ -119,7 +129,7 @@ function textSurface(
 }
 
 /** Per-column snow limits: rounded at segment ends, thin on steep slopes. */
-function buildCaps(surface: Float32Array, maxHeight: number) {
+export function buildCaps(surface: Float32Array, maxHeight: number) {
   const count = surface.length;
   const caps = new Float32Array(count);
   const fromLeft = new Float32Array(count);
@@ -142,9 +152,68 @@ function buildCaps(surface: Float32Array, maxHeight: number) {
   return caps;
 }
 
+function fillSegment(
+  ctx: CanvasRenderingContext2D,
+  left: number,
+  top: number,
+  right: number,
+  surface: Float32Array,
+  heights: Float32Array,
+  start: number,
+  end: number,
+) {
+  let deepest = 0;
+  for (let i = start; i <= end; i++) deepest = Math.max(deepest, heights[i]);
+  if (deepest < 0.3) return;
+
+  const x = (i: number) => Math.min(right, left + (i + 0.5) * COLUMN);
+  const snowTop = (i: number) => top + surface[i] - heights[i];
+  const snowBottom = (i: number) => top + surface[i] + SINK;
+
+  ctx.beginPath();
+  ctx.moveTo(x(start) - COLUMN / 2, snowBottom(start));
+  ctx.lineTo(x(start), snowTop(start));
+  for (let i = start + 1; i <= end; i++) {
+    ctx.quadraticCurveTo(
+      x(i - 1),
+      snowTop(i - 1),
+      (x(i - 1) + x(i)) / 2,
+      (snowTop(i - 1) + snowTop(i)) / 2,
+    );
+  }
+  ctx.lineTo(x(end), snowTop(end));
+  ctx.lineTo(x(end) + COLUMN / 2, snowBottom(end));
+  for (let i = end; i >= start; i--) ctx.lineTo(x(i), snowBottom(i));
+  ctx.closePath();
+  ctx.fill();
+}
+
+/**
+ * Fills the snow resting on a target whose box starts at (left, top): one
+ * shape per run of solid columns, so gaps between letters stay clear.
+ */
+export function fillSnow(
+  ctx: CanvasRenderingContext2D,
+  left: number,
+  top: number,
+  right: number,
+  surface: Float32Array,
+  heights: Float32Array,
+) {
+  let start = -1;
+  for (let i = 0; i <= surface.length; i++) {
+    const solid = i < surface.length && !Number.isNaN(surface[i]);
+    if (solid && start < 0) start = i;
+    if (!solid && start >= 0) {
+      fillSegment(ctx, left, top, right, surface, heights, start, i - 1);
+      start = -1;
+    }
+  }
+}
+
 export function createPileEngine(canvas: HTMLCanvasElement): PileEngine {
   const ctx = canvas.getContext("2d");
-  const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const probe = getProbe();
   if (!ctx || !probe) return { setActive: () => {}, destroy: () => {} };
 
   const root = document.documentElement;
@@ -233,9 +302,7 @@ export function createPileEngine(canvas: HTMLCanvasElement): PileEngine {
       pile.isText && probe
         ? textSurface(element, rect.width, rect.height, probe)
         : new Float32Array(columns).fill(pile.offset);
-    const maxHeight = pile.isText
-      ? clamp(rect.height * 0.11, 3, 13)
-      : clamp(rect.height * 0.14, 4, 16);
+    const maxHeight = pile.isText ? textMaxHeight(rect.height) : clamp(rect.height * 0.14, 4, 16);
     pile.caps = buildCaps(pile.surface, maxHeight);
     pile.heights = resample(pile.heights, columns);
     pile.builtWidth = rect.width;
@@ -333,43 +400,10 @@ export function createPileEngine(canvas: HTMLCanvasElement): PileEngine {
     flakes = next;
   }
 
-  function drawSegment(pile: Pile, rect: DOMRect, start: number, end: number) {
-    if (!ctx) return;
-    const { heights, surface } = pile;
-    let deepest = 0;
-    for (let i = start; i <= end; i++) deepest = Math.max(deepest, heights[i]);
-    if (deepest < 0.3) return;
-
-    const x = (i: number) => Math.min(rect.right, rect.left + (i + 0.5) * COLUMN);
-    const top = (i: number) => rect.top + surface[i] - heights[i];
-    const bottom = (i: number) => rect.top + surface[i] + SINK;
-
-    ctx.beginPath();
-    ctx.moveTo(x(start) - COLUMN / 2, bottom(start));
-    ctx.lineTo(x(start), top(start));
-    for (let i = start + 1; i <= end; i++) {
-      ctx.quadraticCurveTo(x(i - 1), top(i - 1), (x(i - 1) + x(i)) / 2, (top(i - 1) + top(i)) / 2);
-    }
-    ctx.lineTo(x(end), top(end));
-    ctx.lineTo(x(end) + COLUMN / 2, bottom(end));
-    for (let i = end; i >= start; i--) ctx.lineTo(x(i), bottom(i));
-    ctx.closePath();
-    ctx.fill();
-  }
-
   function drawPile(pile: Pile) {
     const rect = pile.rect;
-    if (!rect || rect.bottom < -20 || rect.top > viewHeight + 20) return;
-    const { surface } = pile;
-    let start = -1;
-    for (let i = 0; i <= surface.length; i++) {
-      const solid = i < surface.length && !Number.isNaN(surface[i]);
-      if (solid && start < 0) start = i;
-      if (!solid && start >= 0) {
-        drawSegment(pile, rect, start, i - 1);
-        start = -1;
-      }
-    }
+    if (!ctx || !rect || rect.bottom < -20 || rect.top > viewHeight + 20) return;
+    fillSnow(ctx, rect.left, rect.top, rect.right, pile.surface, pile.heights);
   }
 
   function draw(visible: Pile[]) {

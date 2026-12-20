@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { createPileEngine, type PileEngine } from "./snow-engine";
+import { createPileEngine, type PileEngine } from "@/lib/snow/engine";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 

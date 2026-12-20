@@ -5,4 +5,5 @@ export * from "./InstagramIcon";
 export * from "./Logo";
 export * from "./PillButton";
 export * from "./SantaHat";
+export * from "./SnowCapCanvas";
 export * from "./SnowyText";
