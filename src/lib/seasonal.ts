@@ -30,6 +30,14 @@ export const FESTIVE_TICKER_ITEMS = [
   "Hot cocoa season",
 ] as const;
 
+export const CHRISTMAS_SECTION = {
+  eyebrow: "’Tis the season for treats",
+  title: "Christmas gift boxes",
+  body: "Cookies, brownies and savoury bites, boxed in pink with a white bow and ready to go under the tree.",
+  cta: "Pick a gift box",
+  note: "One-day delivery inside Colombo, so there’s still time.",
+} as const;
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Whole days from `now` until the next 25 December (0 on Christmas Day). */

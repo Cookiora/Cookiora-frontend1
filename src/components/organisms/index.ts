@@ -2,6 +2,7 @@ export * from "./CartDrawer";
 export * from "./CelebrationForm";
 export * from "./CelebrationSection";
 export * from "./CheckoutView";
+export * from "./ChristmasSection";
 export * from "./HeroSection";
 export * from "./MenuBrowser";
 export * from "./MenuSection";

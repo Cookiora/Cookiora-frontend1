@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   CelebrationSection,
+  ChristmasSection,
   HeroSection,
   MenuSection,
   SocialSection,
@@ -26,6 +27,7 @@ export default function HomePage() {
     <main>
       <HeroSection />
       <TickerSection />
+      <ChristmasSection />
       <StorySection />
       <MenuSection />
       <SocialSection />

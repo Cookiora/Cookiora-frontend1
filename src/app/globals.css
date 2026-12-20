@@ -44,6 +44,9 @@
   --color-pine: var(--pine);
   --color-pine-foreground: var(--pine-foreground);
   --color-gold: var(--gold);
+  --color-holly: var(--holly);
+  --color-evergreen: var(--evergreen);
+  --color-evergreen-foreground: var(--evergreen-foreground);
   --color-snow: var(--snow);
   --color-snow-shadow: var(--snow-shadow);
   --color-snowflake: var(--snowflake);
@@ -87,6 +90,9 @@
   --pine: oklch(0.47 0.11 158);
   --pine-foreground: oklch(0.97 0.02 75);
   --gold: oklch(0.84 0.15 85);
+  --holly: oklch(0.74 0.15 152);
+  --evergreen: oklch(0.3 0.07 160);
+  --evergreen-foreground: oklch(0.95 0.02 90);
   --snow: oklch(0.995 0.004 80);
   --snow-shadow: oklch(0.84 0.06 12);
   --snowflake: oklch(0.85 0.075 8);
@@ -254,6 +260,24 @@
   :root[data-festive="off"] &::before {
     content: none;
   }
+}
+
+/* Snow scallops hanging along the top edge of a festive band. */
+@utility snow-scallop {
+  height: 26px;
+  background:
+    radial-gradient(circle at 50% 0, var(--snow) 13px, transparent 13.5px) 0 0 / 32px 26px repeat-x,
+    linear-gradient(var(--snow), var(--snow)) 0 0 / 100% 6px no-repeat;
+  filter: drop-shadow(0 2px 0 var(--snow-shadow));
+}
+
+/* Warm halo behind the Christmas tree. */
+@utility tree-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--gold) 18%, transparent),
+    transparent
+  );
 }
 
 @utility paper-texture {

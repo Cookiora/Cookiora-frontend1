@@ -4,6 +4,7 @@ export * from "./FestiveSwitch";
 export * from "./FormField";
 export * from "./FulfillmentToggle";
 export * from "./LightRope";
+export * from "./MenuCategoryLink";
 export * from "./MobileNav";
 export * from "./OrderTotals";
 export * from "./QuantityStepper";

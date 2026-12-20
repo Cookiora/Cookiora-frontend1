@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useCart } from "@/context/cart-context";
 import {
   MENU_CATEGORIES,
+  MENU_CATEGORY_EVENT,
   MENU_ITEMS,
   formatPrice,
   type CategoryId,
@@ -58,6 +59,17 @@ export function MenuBrowser() {
     const next = MENU_CATEGORIES.find((item) => item.id === value);
     if (next) setCategory(next.id);
   }
+
+  // Lets links elsewhere on the page (e.g. "Pick a gift box") open a specific tab.
+  useEffect(() => {
+    const onRequest = (event: Event) => {
+      if (!(event instanceof CustomEvent)) return;
+      const next = MENU_CATEGORIES.find((item) => item.id === event.detail);
+      if (next) setCategory(next.id);
+    };
+    window.addEventListener(MENU_CATEGORY_EVENT, onRequest);
+    return () => window.removeEventListener(MENU_CATEGORY_EVENT, onRequest);
+  }, []);
 
   function add(item: MenuItem) {
     addItem(item);

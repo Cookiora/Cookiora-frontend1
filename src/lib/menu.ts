@@ -9,6 +9,9 @@ export const MENU_CATEGORIES = [
 
 export type CategoryId = (typeof MENU_CATEGORIES)[number]["id"];
 
+/** Window event that asks the menu to switch tabs; `detail` is a CategoryId. */
+export const MENU_CATEGORY_EVENT = "cookiora:menu-category";
+
 export type MenuItem = {
   id: string;
   name: string;
